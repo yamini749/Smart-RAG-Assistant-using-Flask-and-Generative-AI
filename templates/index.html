@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG Assistant</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #2196f3, #21cbf3);
+            margin: 0;
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 450px;
+            text-align: center;
+            box-shadow: 0px 6px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #2196f3;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #90caf9;
+            cursor: not-allowed;
+        }
+
+        .answer-box {
+            margin-top: 20px;
+            text-align: left;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* 🔄 Spinner */
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #2196f3;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 15px auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            display: none;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="container">
+
+            <h2>🤖 RAG Assistant</h2>
+
+            <!-- FORM -->
+            <form method="POST" onsubmit="showLoader()">
+                <input type="text" name="query" placeholder="Ask something..." required>
+                <br>
+                <button id="askBtn" type="submit">Ask</button>
+            </form>
+
+            <!-- 🔄 LOADER -->
+            <div class="loader" id="loader"></div>
+            <p class="loading-text" id="loadingText">Thinking...</p>
+
+            <!-- ANSWER -->
+            <div class="answer-box">
+                <b>Answer:</b>
+                <p>{{ answer if answer else "Ask a question to see the answer." }}</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script>
+        function showLoader() {
+            document.getElementById("loader").style.display = "block";
+            document.getElementById("loadingText").style.display = "block";
+            document.getElementById("askBtn").disabled = true;
+        }
+    </script>
+
+</body>
+</html>

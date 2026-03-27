@@ -1,0 +1,13 @@
+flask
+langchain
+sentence-transformers 
+huggingface_hub
+langchain-community
+langchain-openai
+langchain-text-splitters
+openai
+faiss-cpu
+python-dotenv
+pypdf
+tiktoken
+streamlit
